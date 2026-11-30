@@ -107,7 +107,6 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:16px 16px 0 0;max
   <button class="nav" data-v="gantt">Lộ trình</button>
   <div class="sp"></div>
   <div id="fbs" style="padding:6px 12px;font-size:12px;color:#8fa6c0">Chế độ: lưu trên máy</div>
-  <button class="nav" id="login">Đăng nhập Google</button>
   <button class="nav" id="logout">Thoát tài khoản</button>
   <button class="nav" id="theme">Giao diện sáng/tối</button>
 </aside>
@@ -349,8 +348,7 @@ const V='https://www.gstatic.com/firebasejs/10.12.2/';
 const [A,F,AU]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-firestore.js'),import(V+'firebase-auth.js')]);
 const firebaseConfig={apiKey:"AIzaSyBhMtqq-VzD1ka9LjDhXPt0DrcI-HrhvNw",authDomain:"hrcduan.firebaseapp.com",projectId:"hrcduan",storageBucket:"hrcduan.firebasestorage.app",messagingSenderId:"387421508043",appId:"1:387421508043:web:1aa27c6d262f9b2a79a64e",measurementId:"G-NHKJ83JT10"};
 const app=A.initializeApp(firebaseConfig);db=F.getFirestore(app);FS=F;const auth=AU.getAuth(app);let unsub=null,first=true;
-$('#login').onclick=()=>U&&!U.isAnonymous?AU.signOut(auth):AU.signInWithPopup(auth,new AU.GoogleAuthProvider()).catch(e=>toast('Đăng nhập lỗi: '+e.code));
-AU.onAuthStateChanged(auth,u=>{U=u;$('#login').textContent=u&&!u.isAnonymous?'Đăng xuất':'Đăng nhập Google';
+AU.onAuthStateChanged(auth,u=>{U=u;
  if(unsub){unsub();unsub=null}
  if(!u){$('#fbs').textContent='Đang kết nối ẩn danh…';AU.signInAnonymously(auth).catch(e=>{$('#fbs').textContent='Chế độ: lưu trên máy';toast('Hãy bật Anonymous trong Authentication: '+e.code)});return}
  $('#fbs').textContent='Đồng bộ: '+(u.isAnonymous?'ẩn danh':(u.email||'Firebase'));first=true;
