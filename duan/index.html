@@ -85,9 +85,18 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:16px 16px 0 0;max
 @media(max-width:760px){.hm{grid-template-columns:62px repeat(5,1fr);font-size:10px}}
 @media print{aside,header.top,.noprint,#toast{display:none!important}body{display:block}main{padding:0}.card{break-inside:avoid}}
 .lr{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}#ll{max-height:38vh;overflow:auto}
+#lg{position:fixed;inset:0;z-index:100;background:var(--side);display:flex;align-items:center;justify-content:center;padding:20px}
+#lg.off{display:none}#lgf{background:var(--card);border-radius:16px;padding:28px;width:min(380px,100%);display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#lgf h2{margin:0;font-size:24px}#lgf p{margin:0;color:var(--mut)}#lgf label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mut)}
+#lgf input:not([type=checkbox]){font-size:16px;min-height:44px}#lgf .ck{flex-direction:row;align-items:center;gap:8px}#le{color:var(--bad);min-height:18px;font-size:13px}#lgf .btn{min-height:44px}
 </style>
 </head>
 <body>
+<div id="lg"><form id="lgf" autocomplete="on"><h2>HRC Group</h2><p>Quản lý dự án 2027–2030 · Đăng nhập để tiếp tục</p>
+<label>Tên đăng nhập<input id="lu" name="username" autocomplete="username" required></label>
+<label>Mật khẩu<input id="lp" name="password" type="password" autocomplete="current-password" required></label>
+<label class="ck"><input id="lr" type="checkbox" checked> Ghi nhớ đăng nhập trên máy này</label>
+<div id="le" role="alert"></div><button class="btn" type="submit">Đăng nhập</button></form></div>
 <aside>
   <div class="logo">HRC Group<small>Danh mục dự án 2027–2030</small></div>
   <button class="nav on" data-v="dash">Tổng quan</button>
@@ -99,6 +108,7 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:16px 16px 0 0;max
   <div class="sp"></div>
   <div id="fbs" style="padding:6px 12px;font-size:12px;color:#8fa6c0">Chế độ: lưu trên máy</div>
   <button class="nav" id="login">Đăng nhập Google</button>
+  <button class="nav" id="logout">Thoát tài khoản</button>
   <button class="nav" id="theme">Giao diện sáng/tối</button>
 </aside>
 <main>
@@ -157,7 +167,7 @@ try{P=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!Array.isArray(P)||!P.length)P=seed;
 const $=s=>document.querySelector(s),vnd=n=>n>=1000?(n/1000).toLocaleString('vi-VN',{maximumFractionDigits:1})+' tỷ':n.toLocaleString('vi-VN')+' tr';
 const YRS=()=>{const ys=P.flatMap(p=>[+p.start.slice(0,4),+p.end.slice(0,4)]),a=Math.min(2027,...ys),b=Math.max(2030,...ys);return Array.from({length:b-a+1},(_,i)=>a+i)};
-const byYear=a=>{const D=x=>new Date(x).getTime();return YRS().map(y=>[y,a.reduce((s,p)=>{const st=D(p.start),e=D(p.end);return s+p.budget*Math.max(0,Math.min(e,D((y+1)+'-01-01'))-Math.max(st,D(y+'-01-01')))/((e-st)||1)},0)])};
+const byYear=a=>{const D=x=>new Date(x).getTime();return YRS().map(y=>[y,a.reduce((s,p)=>{const st=D(p.start),e=D(p.end)+864e5;return s+p.budget*Math.max(0,Math.min(e,D((y+1)+'-01-01'))-Math.max(st,D(y+'-01-01')))/((e-st)||1)},0)])};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tag=s=>`<span class="tag s-${s}">${ST[s]}</span>`;
 let U=null,db=null,FS=null;
@@ -301,6 +311,19 @@ $('#lfb').onclick=()=>{const p=P.find(x=>x.id===LID),amt=+$('#lfa').value,dt=$('
  p.disb.push({id:Date.now(),date:dt,amount:amt,note:$('#lfn').value.trim(),paid});$('#lfa').value='';$('#lfn').value='';lSave(p);toast('Đã ghi nhận khoản giải ngân')};
 $('#lc2').onclick=()=>$('#ld').close();
 document.addEventListener('click',e=>{if(e.target.dataset.lg)openLedger(+e.target.dataset.lg)});
+const h53=str=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0,c;i<str.length;i++){c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
+const AUTH='6797285760071669',AK='hrc-auth';
+function lock(){$('#lg').classList.remove('off');$('#lp').value='';$('#lu').focus()}
+function authed(){try{return localStorage.getItem(AK)===AUTH||sessionStorage.getItem(AK)===AUTH}catch(e){return false}}
+if(authed())$('#lg').classList.add('off');else setTimeout(()=>$('#lu').focus(),50);
+let bad=0,until=0;
+$('#lgf').onsubmit=e=>{e.preventDefault();const now=Date.now();
+ if(now<until){$('#le').textContent='Sai nhiều lần, thử lại sau '+Math.ceil((until-now)/1000)+' giây';return}
+ if(String(h53($('#lu').value.trim().toLowerCase()+':'+$('#lp').value))===AUTH){bad=0;$('#le').textContent='';
+  try{(($('#lr').checked?localStorage:sessionStorage)).setItem(AK,AUTH)}catch(x){}
+  $('#lg').classList.add('off');$('#lp').value=''}
+ else{bad++;$('#le').textContent='Sai tên đăng nhập hoặc mật khẩu';$('#lp').value='';if(bad>=5){until=now+30000;bad=0;$('#le').textContent='Sai 5 lần, khóa 30 giây'}}};
+$('#logout').onclick=()=>{try{localStorage.removeItem(AK);sessionStorage.removeItem(AK)}catch(e){}lock()};
 const dlg=$('#dlg'),frm=$('#frm');let eid=null;
 function edit(id){eid=id;frm.reset();if(id){const p=P.find(x=>x.id===id);for(const k in p)if(frm[k])frm[k].value=p[k];frm.spent.disabled=!!(p.disb&&p.disb.length)}else{frm.spent.disabled=false;frm.code.value='HRC-'+String(P.length+1).padStart(2,'0');frm.start.value='2027-01-01';frm.end.value='2028-12-31'}dlg.showModal()}
 frm.onsubmit=e=>{const o=Object.fromEntries(new FormData(frm));
