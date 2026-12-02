@@ -141,7 +141,7 @@ input,select,textarea{transition:border-color .2s,box-shadow .2s}
 </head>
 <body>
 <header>
-  <h1>HRCGroup<small>CRM Tuyển sinh & Cộng tác viên demo</small></h1>
+  <h1>HRCGroup<small>CRM Tuyển sinh & Cộng tác viên</small></h1>
   <div id="who" style="display:flex;gap:8px;align-items:center;font-size:13px"></div>
 </header>
 <nav id="nav"></nav>
@@ -215,6 +215,11 @@ ctv(){
 set(){
   return`<div class="pn"><h3>Mức hoa hồng</h3><p class="mu">Hoa hồng "nộp hồ sơ" tính khi hồ sơ đạt từ bước Đã nộp hồ sơ trở đi. Hoa hồng "nhập học" tính thêm khi thí sinh nhập học.</p>
   <div class="tb"><label>Nộp hồ sơ (đ)<br><input id="fa" type="number" value="${S.fee.apply}"></label><label>Nhập học (đ)<br><input id="fe" type="number" value="${S.fee.enroll}"></label></div><button class="b" onclick="saveFee()">Lưu mức hoa hồng</button></div>
+  <div class="pn"><h3>Xuất dữ liệu ra Excel</h3><p class="mu">Chọn dữ liệu cần xuất và phạm vi. Xuất tất cả sẽ có một sheet tổng và mỗi ngành một sheet riêng.</p>
+  <div class="tb"><select class="f" onchange="XS.d=this.value;R()">${[["sv","Danh sách sinh viên"],["ld","Hồ sơ tuyển sinh"]].map(([v,t])=>`<option value="${v}" ${XS.d==v?"selected":""}>${t}</option>`).join("")}</select>
+  <select class="f" onchange="XS.s=this.value;R()"><option value="all" ${XS.s=="all"?"selected":""}>Xuất tất cả</option><option value="ng" ${XS.s=="ng"?"selected":""}>Xuất theo ngành học</option></select>
+  ${XS.s=="ng"?`<select class="f" onchange="XS.n=this.value;R()">${allMJ().map(m=>`<option ${m==(XS.n||allMJ()[0])?"selected":""}>${esc(m)}</option>`).join("")}</select>`:""}
+  <button class="b" onclick="exportXL()">Xuất Excel</button></div><p class="mu">Sẽ xuất ${xdata().rows.length} dòng.</p></div>
   <div class="pn"><h3>Danh mục ngành học</h3><p class="mu">Mỗi ngành một dòng. Dùng cho form thêm hồ sơ và thống kê. Ngành có trong dữ liệu sinh viên tự được đưa vào thống kê.</p><textarea id="mj" rows="5" style="width:100%;font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--bd);border-radius:6px;padding:8px">${esc(MJ.join("\n"))}</textarea><div style="height:10px"></div><button class="b" onclick="saveMJ()">Lưu danh mục ngành</button></div>
   <div class="pn"><h3>Nhập danh sách sinh viên</h3><p class="mu">Chọn file students-clean.json (đã làm sạch từ DUOC.xlsx). Dữ liệu được ghi theo từng lớp khai giảng; nhập lại sẽ ghi đè các lớp trùng.</p><input type="file" accept=".json" onchange="impSV(this.files[0])"><p class="mu" id="im"></p></div>`;
 },
@@ -273,6 +278,31 @@ function addCtv(){
 function pay(id){const c=S.ctv.find(x=>x.id==id);c.paid=cm(id).t;DB.setCtv(c).then(()=>toast("Đã ghi nhận chi hoa hồng")).catch(fail)}
 function saveFee(){S.fee={apply:+$("fa").value||0,enroll:+$("fe").value||0};DB.setCfg({fee:S.fee}).then(()=>toast("Đã lưu mức hoa hồng")).catch(fail)}
 window.ADMIN_EMAIL="admin@hrcgroup.app";
+let XS={d:"sv",s:"all",n:""};
+const dmy=d=>d?d.split("-").reverse().join("/"):"",slug=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const loadXL=()=>window.XLSX?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement("script");e.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";e.onload=ok;e.onerror=()=>no(new Error("xlsx"));document.head.appendChild(e)});
+function xdata(){
+  const ng=XS.s=="ng"?(XS.n||allMJ()[0]):"";
+  if(XS.d=="sv")return{name:"sinh-vien",ng,rows:S.students.filter(s=>!ng||s.ng==ng),by:s=>s.ng||"Chưa rõ",
+    H:["STT","MSV","Họ và tên","Ngày sinh","Điện thoại","Điện thoại khác","Ngành học","Hệ","Tình trạng học","Lớp khai giảng","Ngày nhập học","CTV giới thiệu","Kết quả gọi lại","Ghi chú gọi lại","Cần kiểm tra"],
+    row:(s,i)=>[i+1,s.msv,s.hv,dmy(s.ns),s.sdt||"",s.sdt2||"",s.ng||"",s.he||"",s.tt||"",s.lop||"",dmy(s.nh),s.ctv?code(s.ctv):"",(s.cs||{}).kq||"",(s.cs||{}).note||"",(s.loi||[]).join("; ")]};
+  return{name:"ho-so",ng,rows:S.leads.filter(l=>!ng||l.major==ng),by:l=>l.major||"Chưa rõ",
+    H:["STT","Họ tên","Điện thoại","Ngành quan tâm","CTV","Trạng thái","Ghi chú","Ngày nhập","MSV (nếu đã nhập học)"],
+    row:(l,i)=>[i+1,l.name,l.phone,l.major,(code(l.ctv)+" "+((S.ctv.find(c=>c.id==l.ctv)||{}).name||"")).trim(),ST[l.st],l.note||"",new Date(l.ts).toLocaleDateString("vi-VN"),l.sv||""]};
+}
+async function exportXL(){
+  const X=xdata();if(!X.rows.length)return toast("Không có dữ liệu để xuất");
+  const fn=`${X.name}_${X.ng?slug(X.ng):"tat-ca"}_${new Date().toISOString().slice(0,10)}`,sh=[[X.ng||"Tất cả",X.rows]],aoa=L=>[X.H,...L.map(X.row)];
+  if(!X.ng){const g={};X.rows.forEach(r=>(g[X.by(r)]=g[X.by(r)]||[]).push(r));if(Object.keys(g).length>1)Object.keys(g).sort().forEach(k=>sh.push([k,g[k]]))}
+  try{
+    await loadXL();const wb=XLSX.utils.book_new(),used=new Set(),W=[5,14,26,12,14,14,30,14,16,12,13,14,20,30,30];
+    sh.forEach(([n,L])=>{let nm=(n.replace(/[:\\\/?*\[\]]/g,"").slice(0,31)||"Sheet"),c=1;while(used.has(nm.toLowerCase()))nm=nm.slice(0,27)+"("+(++c)+")";used.add(nm.toLowerCase());
+      const ws=XLSX.utils.aoa_to_sheet(aoa(L));ws["!cols"]=X.H.map((h,i)=>({wch:W[i]||18}));XLSX.utils.book_append_sheet(wb,ws,nm)});
+    XLSX.writeFile(wb,fn+".xlsx");toast("Đã xuất "+X.rows.length+" dòng ra Excel");
+  }catch(e){
+    const q=v=>`"${String(v).replace(/"/g,'""')}"`,a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob(["\ufeff"+aoa(X.rows).map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download=fn+".csv";a.click();toast("Không tải được thư viện Excel, đã xuất file CSV thay thế")}
+}
 function enrollOpen(id){
   const l=S.leads.find(x=>x.id==id);if(!l)return;
   const L=[...new Set(S.students.map(s=>s.lop))].filter(Boolean).sort(),fl=(a,h)=>`<label class="mu" style="display:grid;gap:3px">${a}${h}</label>`,
