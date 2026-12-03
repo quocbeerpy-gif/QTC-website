@@ -191,27 +191,21 @@ body.lgin main{padding:0;max-width:none}
 @media(max-width:700px){.br{grid-template-columns:104px 1fr auto}}
 
 /* ===== Bảng màu & hiệu ứng nút (phiên bản 2) ===== */
-button.b,.box button:not(.g){--bt:var(--pr);--bt2:#2563eb;--tc:var(--pt);color:var(--tc);border-radius:10px;
+button.b,.box button:not(.g){--bt:#2563eb;--bt2:#06b6d4;--tc:#fff;color:var(--tc);border-radius:10px;
  background:linear-gradient(100deg,var(--bt),color-mix(in srgb,var(--bt) 45%,var(--bt2)) 45%,var(--bt2) 72%,var(--bt));background-size:230% 100%;background-position:0 0;
  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(0,0,0,.2),0 10px 18px -10px color-mix(in srgb,var(--bt2) 80%,transparent);
  transition:transform .15s ease,box-shadow .25s ease,background-position .6s ease,filter .2s ease}
-@media (prefers-color-scheme:dark){button.b,.box button:not(.g){--bt2:#38bdf8}}
-button[onclick^="addSave"]:not(.g),button[onclick^="saveFee"]:not(.g),button[onclick^="saveMJ"]:not(.g),button[onclick^="ctvSave"]:not(.g),button[onclick^="enrollSave"]:not(.g){--bt:#16a34a;--bt2:#0d9488;--tc:#fff}
-button[onclick^="pay("]:not(.g){--bt:#f59e0b;--bt2:#ea580c;--tc:#2b1700}
-button[onclick^="enrollOpen"]:not(.g),button[onclick^="seedDemo"]:not(.g){--bt:#7c3aed;--bt2:#4f46e5;--tc:#fff}
-button[onclick^="exportXL"]:not(.g){--bt:#0ea5e9;--bt2:#6366f1;--tc:#fff}
-button[onclick^="addOpen"]:not(.g),button[onclick^="addCtv"]:not(.g){--bt:#2563eb;--bt2:#06b6d4;--tc:#fff}
 @media (hover:hover){
  button.b:hover,.box button:not(.g):hover{background-position:100% 0;filter:saturate(1.15) brightness(1.05);transform:translateY(-2px);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 4px rgba(0,0,0,.2),0 14px 24px -10px color-mix(in srgb,var(--bt2) 90%,transparent)}
  .go:hover{background-position:100% 0}}
-.go{background:linear-gradient(100deg,var(--pr),color-mix(in srgb,var(--pr) 45%,#2563eb) 45%,#2563eb 72%,var(--pr));background-size:230% 100%;background-position:0 0;transition:transform .15s,box-shadow .25s,background-position .6s}
+.go{background:linear-gradient(100deg,#2563eb,color-mix(in srgb,#2563eb 45%,#06b6d4) 45%,#06b6d4 72%,#2563eb);background-size:230% 100%;background-position:0 0;transition:transform .15s,box-shadow .25s,background-position .6s}
 button.g{background:color-mix(in srgb,var(--cd) 70%,transparent)!important;border-radius:10px}
 button.g[onclick^="ctvDel"],button.g[onclick^="wipe"]{color:var(--er)!important;border-color:color-mix(in srgb,var(--er) 45%,var(--bd))!important}
 button.g[onclick^="ctvDel"]:hover,button.g[onclick^="wipe"]:hover{background:var(--er)!important;color:#fff!important;border-color:var(--er)!important}
 button.g[onclick^="ctvEdit"]:hover{border-color:#2563eb!important;color:#2563eb!important;background:color-mix(in srgb,#2563eb 10%,transparent)!important}
-.ch button.on{background:linear-gradient(120deg,var(--pr),color-mix(in srgb,var(--pr) 50%,#2563eb));color:var(--pt);border-color:transparent}
-nav button.on{border-image:linear-gradient(90deg,var(--pr),#2563eb) 1}
+.ch button.on{background:linear-gradient(120deg,#2563eb,#06b6d4);color:#fff;border-color:transparent}
+nav button.on{border-image:linear-gradient(90deg,#2563eb,#06b6d4) 1}
 button.g{box-shadow:0 1px 2px rgba(0,0,0,.08)!important}
 </style>
 </head>
