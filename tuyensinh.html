@@ -207,6 +207,14 @@ button.g[onclick^="ctvEdit"]:hover{border-color:#2563eb!important;color:#2563eb!
 .ch button.on{background:linear-gradient(120deg,#2563eb,#06b6d4);color:#fff;border-color:transparent}
 nav button.on{border-image:linear-gradient(90deg,#2563eb,#06b6d4) 1}
 button.g{box-shadow:0 1px 2px rgba(0,0,0,.08)!important}
+/* ===== Nút chọn tính năng (thanh điều hướng) ===== */
+nav{gap:6px;padding:10px 12px}
+nav button,nav button:hover,nav button.on{border:0;border-image:none;border-radius:12px;color:#fff;
+ background:linear-gradient(100deg,#2563eb,color-mix(in srgb,#2563eb 45%,#06b6d4) 45%,#06b6d4 72%,#2563eb);background-size:230% 100%}
+nav button{padding:9px 18px;font-weight:600;background-position:0 0;opacity:.72;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px -8px rgba(37,99,235,.7);transition:transform .15s,opacity .2s,box-shadow .25s,background-position .6s}
+nav button:hover{opacity:1;background-position:100% 0;transform:translateY(-1px)}
+nav button.on{opacity:1;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 3px rgba(37,99,235,.25),0 10px 20px -8px rgba(37,99,235,.8)}
+@media(max-width:700px){nav{gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}nav button{padding:10px 0;font-size:11px;min-width:0;border-radius:10px;letter-spacing:-.1px}nav button.on{font-weight:600}}
 </style>
 </head>
 <body>
