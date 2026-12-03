@@ -137,6 +137,58 @@ input,select,textarea{transition:border-color .2s,box-shadow .2s}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .tt{font:inherit;font-size:13px;color:var(--tx);border:2px solid var(--bd);border-radius:14px;padding:3px 8px;cursor:pointer;max-width:150px}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* ===== Màn hình đăng nhập ===== */
+body.lgin header,body.lgin nav,body.lgin footer{display:none}
+body.lgin main{padding:0;max-width:none}
+.lgw{position:relative;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;overflow:hidden;
+ background:radial-gradient(1100px 600px at 8% -10%,color-mix(in srgb,var(--pr) 28%,transparent),transparent),radial-gradient(900px 500px at 110% 110%,color-mix(in srgb,var(--ac) 26%,transparent),transparent),var(--bg)}
+.bl{position:absolute;border-radius:50%;filter:blur(64px);opacity:.5;animation:fl 14s ease-in-out infinite;pointer-events:none}
+.bl.b1{width:340px;height:340px;background:var(--pr);top:-90px;left:-70px}
+.bl.b2{width:300px;height:300px;background:var(--ac);bottom:-100px;right:-60px;animation-delay:-5s}
+.bl.b3{width:220px;height:220px;background:#3b82f6;top:42%;left:62%;animation-delay:-9s;opacity:.28}
+@keyframes fl{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,30px) scale(1.12)}66%{transform:translate(-30px,50px) scale(.94)}}
+.lgc{position:relative;width:100%;max-width:400px;padding:30px 28px 24px;border-radius:22px;display:grid;gap:14px;
+ background:color-mix(in srgb,var(--cd) 78%,transparent);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+ border:1px solid color-mix(in srgb,var(--bd) 60%,#fff);box-shadow:0 24px 60px -24px rgba(0,0,0,.4);animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+.lgc.sh{animation:sk .45s}
+@keyframes sk{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes ri{from{opacity:0;transform:translateY(10px)}}
+.lgc>*{animation:ri .5s both}
+.lgc>:nth-child(2){animation-delay:.1s}.lgc>:nth-child(3){animation-delay:.16s}.lgc>:nth-child(4){animation-delay:.22s}.lgc>:nth-child(5){animation-delay:.28s}.lgc>:nth-child(6){animation-delay:.34s}.lgc>:nth-child(7){animation-delay:.4s}.lgc>:nth-child(8){animation-delay:.46s}
+.logo{width:64px;height:64px;margin:0 auto;border-radius:18px;display:grid;place-items:center;font-weight:700;font-size:20px;letter-spacing:.5px;color:var(--pt);
+ background:linear-gradient(135deg,var(--pr),color-mix(in srgb,var(--pr) 55%,#2563eb));box-shadow:0 12px 26px -10px color-mix(in srgb,var(--pr) 85%,transparent);animation:pop .8s .1s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pop{from{transform:scale(.4) rotate(-14deg);opacity:0}to{transform:none;opacity:1}}
+.lgc h1{margin:0;text-align:center;font-size:24px}
+.sub{margin:-8px 0 2px;text-align:center;color:var(--mu);font-size:14px}
+.lgm{padding:10px 12px;border-radius:10px;font-size:13.5px;color:var(--er);background:color-mix(in srgb,var(--er) 10%,transparent);border:1px solid color-mix(in srgb,var(--er) 30%,transparent)}
+.fi{position:relative}
+.fi input{width:100%;padding:21px 44px 8px 14px;border-radius:12px;font-size:16px;background:color-mix(in srgb,var(--cd) 90%,transparent)}
+.fi label{position:absolute;left:15px;top:15px;color:var(--mu);font-size:15px;pointer-events:none;transition:all .18s ease}
+.fi input:focus+label,.fi input:not(:placeholder-shown)+label{top:6px;font-size:11.5px;color:var(--pr);font-weight:600}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:var(--mu);border-radius:50%;display:grid;place-items:center;padding:0}
+.eye:hover{color:var(--pr);background:color-mix(in srgb,var(--pr) 10%,transparent)}
+.eye.on::after{content:"";position:absolute;width:22px;height:2px;background:currentColor;transform:rotate(-45deg);border-radius:2px}
+.go{border:0;border-radius:12px;padding:13px;font:inherit;font-weight:600;font-size:16px;color:var(--pt);margin-top:4px;
+ background:linear-gradient(135deg,var(--pr),color-mix(in srgb,var(--pr) 60%,#2563eb));box-shadow:0 12px 24px -12px color-mix(in srgb,var(--pr) 90%,transparent)}
+.go::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-130%);transition:transform .7s;pointer-events:none}
+@media (hover:hover){.go:hover{transform:translateY(-2px);box-shadow:0 16px 28px -12px color-mix(in srgb,var(--pr) 95%,transparent)}.go:hover::before{transform:translateX(130%)}}
+.go.ld span{opacity:0}
+.go.ld::after{content:"";position:absolute;width:20px;height:20px;left:calc(50% - 10px);top:calc(50% - 10px);border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.or{display:flex;align-items:center;gap:10px;color:var(--mu);font-size:12.5px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--bd)}
+.lk{background:none;border:1px solid var(--bd);border-radius:12px;padding:11px;font:inherit;font-size:14px;color:var(--tx)}
+.lk:hover{border-color:var(--pr);color:var(--pr);background:color-mix(in srgb,var(--pr) 8%,transparent)}
+.hint{margin:0;text-align:center;font-size:12px;color:var(--mu)}
+@media(max-width:700px){.lgc{padding:26px 20px 20px}}
+.cd .t2{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:4px;margin-top:4px}
+.cd .t2 select{margin:0;width:100%;min-width:0}
+.col .cd .t2{grid-template-columns:minmax(0,1fr)}.cd .t2 select.cc{font-size:11px}
+.br{grid-template-columns:minmax(110px,170px) 1fr auto}.br span{white-space:normal;line-height:1.25}
+@media(min-width:1000px){.g2.g3{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+@media(max-width:700px){.br{grid-template-columns:104px 1fr auto}}
 </style>
 </head>
 <body>
@@ -170,11 +222,25 @@ window.App={
  user(m,msg){me=m;S={ctv:[],leads:[],students:[],fee:S.fee};LOAD=!!m;got={};if(m)tab=m.role=="admin"?"dash":"leads";R(msg)},
  data(k,v){got[k]=1;if(got.ctv&&got.leads)LOAD=false;if(k=="cfg"){S.fee=v.fee||S.fee;if(v.majors&&v.majors.length)MJ=v.majors}else S[k]=v;const a=document.activeElement;if(!(a&&a.tagName=="INPUT"&&$("main").contains(a)))R()}
 };
-function loginView(msg){return`<div class="pn" style="max-width:380px;margin:24px auto"><h3>Đăng nhập HRCGroup</h3><div class="box" style="padding:0;max-width:none"><input id="em" placeholder="Tên đăng nhập hoặc email" autocapitalize="none" autocomplete="username"><input id="pw" type="password" placeholder="Mật khẩu (từ 6 ký tự)"><div class="row"><button class="g" onclick="auth(1)">Tạo tài khoản</button><button onclick="auth(0)">Đăng nhập</button></div></div>${msg?`<p class="mu" style="color:var(--er)">${esc(msg)}</p>`:""}<p class="mu">Admin: nhập "Admin" và mật khẩu. CTV: dùng đúng email ban tuyển sinh đã đăng ký cho bạn, bấm "Tạo tài khoản" ở lần đầu.</p></div>`}
-function auth(n){let e=$("em").value.trim().toLowerCase();const p=$("pw").value;if(e&&!e.includes("@"))e+="@hrcgroup.app";if(!e||p.length<6)return toast("Nhập tên đăng nhập và mật khẩu từ 6 ký tự");if(n&&e==ADMIN_EMAIL)return toast("Tài khoản Admin do quản trị tạo sẵn trong Firebase Console");
- DB.auth(n,e,p).catch(x=>toast(({"auth/invalid-credential":"Sai email hoặc mật khẩu","auth/email-already-in-use":"Email đã có tài khoản, hãy đăng nhập","auth/weak-password":"Mật khẩu quá yếu"})[x.code]||"Lỗi: "+x.code))}
+function loginView(msg){return`<div class="lgw"><i class="bl b1"></i><i class="bl b2"></i><i class="bl b3"></i>
+<div class="lgc"><div class="logo">HRC</div><h1>HRCGroup</h1><p class="sub">Quản lý tuyển sinh &amp; cộng tác viên</p>
+${msg?`<div class="lgm" role="alert">${esc(msg)}</div>`:""}
+<div class="fi"><input id="em" placeholder=" " autocapitalize="none" autocomplete="username" onkeydown="if(event.key=='Enter')$('pw').focus()"><label for="em">Tên đăng nhập hoặc email</label></div>
+<div class="fi"><input id="pw" type="password" placeholder=" " autocomplete="current-password" onkeydown="if(event.key=='Enter')auth(0)"><label for="pw">Mật khẩu</label><button type="button" class="eye" onclick="eye(this)" aria-label="Hiện hoặc ẩn mật khẩu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<button class="go" onclick="auth(0)"><span>Đăng nhập</span></button>
+<div class="or"><span>CTV đăng nhập lần đầu</span></div>
+<button class="lk" onclick="auth(1)">Tạo tài khoản bằng email đã đăng ký</button>
+<p class="hint">Admin: nhập "Admin" và mật khẩu. CTV: dùng đúng email ban tuyển sinh đã đăng ký cho bạn.</p></div></div>`}
+function eye(b){const i=$("pw"),h=i.type=="password";i.type=h?"text":"password";b.classList.toggle("on",h)}
+function lgErr(m){toast(m);const c=document.querySelector(".lgc");if(c){c.classList.remove("sh");void c.offsetWidth;c.classList.add("sh")}}
+function auth(n){let e=$("em").value.trim().toLowerCase();const p=$("pw").value;if(e&&!e.includes("@"))e+="@hrcgroup.app";
+  if(!e||p.length<6)return lgErr("Nhập tên đăng nhập và mật khẩu từ 6 ký tự");
+  if(n&&e==ADMIN_EMAIL)return lgErr("Tài khoản Admin do quản trị tạo sẵn trong Firebase Console");
+  if(!window.DB)return lgErr("Chưa kết nối được Firebase, hãy thử tải lại trang");
+  const b=document.querySelector(".lgc .go");b.classList.add("ld");b.disabled=true;
+  DB.auth(n,e,p).catch(x=>{lgErr(({"auth/invalid-credential":"Sai tên đăng nhập hoặc mật khẩu","auth/email-already-in-use":"Email đã có tài khoản, hãy đăng nhập","auth/weak-password":"Mật khẩu quá yếu","auth/too-many-requests":"Thử quá nhiều lần, hãy đợi ít phút","auth/network-request-failed":"Mất kết nối mạng"})[x.code]||"Lỗi: "+x.code);b.classList.remove("ld");b.disabled=false})}
 function R(msg){
-  if(!me){$("who").innerHTML="";$("nav").innerHTML="";$("main").innerHTML=loginView(msg);return}
+  document.body.classList.toggle("lgin",!me);if(!me){$("who").innerHTML="";$("nav").innerHTML="";$("main").innerHTML=loginView(msg);return}
   $("who").innerHTML=`<span>${esc(me.role=="admin"?"Admin":me.email)}</span><button class="hb" onclick="DB.logout()">Đăng xuất</button>`;
   const T=me.role=="admin"?[["dash","Tổng quan"],["leads","Hồ sơ"],["ctv","CTV"],["sv","Sinh viên"],["cs","Gọi lại"],["set","Cài đặt"]]:[["leads","Hồ sơ của tôi"],["my","Hoa hồng"]];
   $("nav").innerHTML=T.map(([k,n])=>`<button class="${k==tab?"on":""}" onclick="tab='${k}';R()">${n}</button>`).join("");
@@ -200,7 +266,7 @@ dash0(){
   <div class="pn"><h3>Cơ cấu trạng thái</h3><div class="dn"><div class="ring" style="background:conic-gradient(${cg})"><b>${n}</b></div><div class="lg">${ST.map((s,i)=>`<div><i style="background:${SC[i]}"></i>${s}: <b>${cnt[i]}</b> (${pc(cnt[i],n)})</div>`).join("")}</div></div></div></div>
   <div class="g2"><div class="pn"><h3>Hồ sơ mới 14 ngày gần nhất</h3><div class="tr">${tr.map(x=>`<div title="${x.v} hồ sơ">${x.v||""}<i style="height:${x.v/tm*80}px"></i>${x.d}</div>`).join("")}</div></div>
   <div class="pn"><h3>Theo ngành (nhập học / tổng)</h3>${mj.map(m=>`<div class="br"><span title="${m.m}">${m.m}</span><i style="width:${m.n/mm*100}%"></i><b>${m.e}/${m.n}</b></div>`).join("")}</div></div>
-  <div class="g2"><div class="pn"><h3>Xếp hạng cộng tác viên (${S.ctv.length})</h3><div class="tw"><table><tr><th>#</th><th>CTV</th><th>Hồ sơ</th><th>Đã nộp</th><th>Nhập học</th><th>Chuyển đổi</th><th>Hoa hồng</th><th>Còn chi</th></tr>
+  <div class="g2 g3"><div class="pn"><h3>Xếp hạng cộng tác viên (${S.ctv.length})</h3><div class="tw"><table><tr><th>#</th><th>CTV</th><th>Hồ sơ</th><th>Đã nộp</th><th>Nhập học</th><th>Chuyển đổi</th><th>Hoa hồng</th><th>Còn chi</th></tr>
   ${rk.map((r,i)=>`<tr><td><span class="rk">${i+1}</span></td><td>${esc(r.c.name)}<div class="mu">${r.c.code}</div></td><td>${r.n}</td><td>${r.ap}</td><td>${r.en}</td><td><div style="display:flex;gap:6px;align-items:center"><div class="pg" style="flex:1"><i style="width:${r.n?r.en/r.n*100:0}%"></i></div>${pc(r.en,r.n)}</div></td><td>${fmt(r.t)}</td><td>${fmt(r.r)}</td></tr>`).join("")}</table></div></div>
   <div class="pn"><h3>Hồ sơ mới nhất</h3>${rc.map(l=>`<div class="rc"><div><b>${esc(l.name)}</b><div class="mu">${esc(l.major)} · ${code(l.ctv)}</div></div><div style="text-align:right"><span class="tg" style="border-color:${SC[l.st]}">${ST[l.st]}</span><div class="mu">${ago(l.ts)}</div></div></div>`).join("")||'<p class="mu">Chưa có hồ sơ.</p>'}</div></div>`;
 },
@@ -225,8 +291,8 @@ set(){
 },
 sv(){
   if(!S.students.length)return`<div class="pn"><h3>Chưa có dữ liệu sinh viên</h3><p class="mu">Vào Cài đặt, chọn file students-clean.json để nhập danh sách.</p></div>`;
-  const ng=[...new Set(S.students.map(s=>s.ng))].filter(Boolean).sort(),ys=[...new Set(S.students.map(yr))].filter(Boolean).sort(),sel=(k,a)=>`<select class="f" onchange="SQ.${k}=this.value;SQ.pg=0;svr()"><option value="">Tất cả</option>${a.map(x=>`<option ${x==SQ[k]?"selected":""}>${x}</option>`).join("")}</select>`;
-  return`<div class="tb"><input placeholder="Tìm tên, MSV, SĐT" value="${esc(SQ.q)}" oninput="SQ.q=this.value;SQ.pg=0;svr()">${sel("ng",ng)}${sel("he",["Chính quy","Văn bằng thứ 2","Liên thông"])}${sel("tt",TT)}${sel("y",ys)}</div><div id="sv">${svt()}</div>`;
+  const ng=[...new Set(S.students.map(s=>s.ng))].filter(Boolean).sort(),ys=[...new Set(S.students.map(yr))].filter(Boolean).sort(),sel=(k,a,t)=>`<select class="f" onchange="SQ.${k}=this.value;SQ.pg=0;svr()"><option value="">${t}</option>${a.map(x=>`<option ${x==SQ[k]?"selected":""}>${x}</option>`).join("")}</select>`;
+  return`<div class="tb"><input placeholder="Tìm tên, MSV, SĐT" value="${esc(SQ.q)}" oninput="SQ.q=this.value;SQ.pg=0;svr()">${sel("ng",ng,"Tất cả ngành")}${sel("he",["Chính quy","Văn bằng thứ 2","Liên thông"],"Tất cả hệ")}${sel("tt",TT,"Tất cả tình trạng")}${sel("y",ys,"Tất cả năm")}</div><div id="sv">${svt()}</div>`;
 },
 cs(){
   const A=S.students;if(!A.length)return`<div class="pn"><h3>Chưa có dữ liệu sinh viên</h3><p class="mu">Vào Cài đặt để nhập danh sách sinh viên.</p></div>`;
@@ -241,10 +307,11 @@ my(){
 }};
 
 function card(l){
-  const a=me.role=="admin";
-  return`<div class="cd" style="--c:${SC[l.st]}" ${a&&!mob.matches?`draggable="true" ondragstart="event.dataTransfer.setData('t',${l.id})"`:""}><div class="t"><b>${esc(l.name)}</b>${a?`<select class="cc" onchange="chCtv(${l.id},+this.value)" aria-label="CTV phụ trách">${S.ctv.map(c=>`<option value="${c.id}" ${c.id==l.ctv?"selected":""}>${c.code}</option>`).join("")}</select>`:`<span class="mu">${code(l.ctv)}</span>`}</div>
+  const a=me.role=="admin",en=l.st==5?(l.sv?`<span class="tg" title="MSV ${esc(l.sv)}">Đã vào DS sinh viên</span>`:`<button class="b s" style="width:100%;margin-top:6px" onclick="enrollOpen(${l.id})">Nhập hồ sơ SV</button>`):"";
+  return`<div class="cd" style="--c:${SC[l.st]}" ${a&&!mob.matches?`draggable="true" ondragstart="event.dataTransfer.setData('t',${l.id})"`:""}>
+  <div class="t"><b>${esc(l.name)}</b>${a?`<button class="x" onclick="del(${l.id})">Xoá</button>`:`<span class="mu">${code(l.ctv)}</span>`}</div>
   <div class="mu">${esc(l.phone)} · ${esc(l.major)}${l.note?" · "+esc(l.note):""}</div>
-  ${a?`<div class="t"><select onchange="mv(${l.id},+this.value)" aria-label="Trạng thái">${ST.map((s,i)=>`<option value="${i}" ${i==l.st?"selected":""}>${s}</option>`).join("")}</select><button class="x" onclick="del(${l.id})">Xoá</button></div>${l.st==5?(l.sv?`<span class="tg" title="MSV ${esc(l.sv)}">Đã vào DS sinh viên</span>`:`<button class="b s" style="width:100%;margin-top:6px" onclick="enrollOpen(${l.id})">Nhập hồ sơ sinh viên</button>`):""}`:`<span class="tg">${ST[l.st]}</span>`}</div>`;
+  ${a?`<div class="t2"><select onchange="mv(${l.id},+this.value)" aria-label="Trạng thái">${ST.map((s,i)=>`<option value="${i}" ${i==l.st?"selected":""}>${s}</option>`).join("")}</select><select class="cc" onchange="chCtv(${l.id},+this.value)" aria-label="CTV phụ trách">${S.ctv.map(c=>`<option value="${c.id}" ${c.id==l.ctv?"selected":""}>${c.code}</option>`).join("")}</select></div>${en}`:`<span class="tg">${ST[l.st]}</span>`}</div>`;
 }
 function board(){
   const q=Q.toLowerCase(),L=vis().filter(l=>!q||l.name.toLowerCase().includes(q)||l.phone.includes(q));
