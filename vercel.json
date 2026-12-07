@@ -21,5 +21,5 @@
     { "source": "/hrchealth", "destination": "/hrchealth/index.html" },
     { "source": "/qtcaimathgame", "destination": "/qtcaimathgame.html" },
     { "source": "/di-chua-online", "destination": "/di-chua-online.html" }
-     ]
+  ]
 }
