@@ -291,16 +291,23 @@ html[data-theme="dark"]{background:#0a1124}
 #thb{min-width:82px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;color:inherit;cursor:pointer;margin-left:auto}
 #thb:hover{background:var(--glx)}
 @media(max-width:700px){#thb{padding:6px 10px;font-size:12px;min-width:0}}
+/* ===== Cố định đầu trang: tiêu đề + thanh tính năng luôn ở trên khi cuộn ===== */
+.topbar{position:sticky;top:0;z-index:20;padding:0 0 6px;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border-bottom:1px solid color-mix(in srgb,var(--glb,#fff) 50%,transparent)}
+.topbar nav{margin-top:6px}
+header{position:relative;top:auto}
+@media(max-width:700px){.topbar{position:sticky;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;padding-bottom:0}.topbar nav{margin-top:0}nav{position:fixed}}
 </style>
 <script>(function(){var t=null;try{t=localStorage.getItem("hrc-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
 </head>
 <body>
+<div class="topbar">
 <header>
   <h1>HRCGroup<small>CRM Tuyển sinh & Cộng tác viên</small></h1>
   <button type="button" class="hb" id="thb" onclick="toggleTheme()" aria-label="Chuyển giao diện sáng tối"></button>
   <div id="who" style="display:flex;gap:8px;align-items:center;font-size:13px"></div>
 </header>
 <nav id="nav"></nav>
+</div>
 <main id="main"></main>
 <footer>Dữ liệu được đồng bộ trực tiếp qua Firebase (Firestore) và phân quyền theo tài khoản đăng nhập.</footer>
 <div id="md"></div><div id="ts"></div>
