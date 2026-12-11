@@ -14,7 +14,7 @@
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#eef1ed;--cd:#fff;--tx:#16231f;--mu:#61706a;--pr:#0b6b5d;--pt:#fff;--ac:#e2a11f;--bd:#d8dfd9;--er:#b42318;--sf:#f6f8f5}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1614;--cd:#172320;--tx:#e6efe9;--mu:#93a59c;--pr:#3fbfa8;--pt:#08201b;--ac:#f0b544;--bd:#26352f;--er:#ff8a80;--sf:#1d2b27}}
+@media not all{:root:not([data-theme="light"]){--bg:#0f1614;--cd:#172320;--tx:#e6efe9;--mu:#93a59c;--pr:#3fbfa8;--pt:#08201b;--ac:#f0b544;--bd:#26352f;--er:#ff8a80;--sf:#1d2b27}}
 :root[data-theme="dark"]{--bg:#0f1614;--cd:#172320;--tx:#e6efe9;--mu:#93a59c;--pr:#3fbfa8;--pt:#08201b;--ac:#f0b544;--bd:#26352f;--er:#ff8a80;--sf:#1d2b27}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
@@ -230,13 +230,13 @@ nav button:active{transform:none!important}nav .rp{display:none}
 /* ===== Giao diện kính (Liquid Glass) ===== */
 :root{--gl:rgba(255,255,255,.5);--gl2:rgba(255,255,255,.32);--glb:rgba(255,255,255,.78);--glx:rgba(255,255,255,.82);--cd:rgba(255,255,255,.62);--sf:rgba(255,255,255,.4);--bd:rgba(95,120,175,.2);
  --gls:0 14px 38px -16px rgba(30,64,140,.38);--hl:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3);--blur:blur(22px) saturate(1.8)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gl:rgba(22,30,52,.5);--gl2:rgba(22,30,52,.32);--glb:rgba(255,255,255,.15);--glx:rgba(20,28,50,.84);--cd:rgba(30,40,66,.56);--sf:rgba(255,255,255,.06);--bd:rgba(160,180,230,.18);
+@media not all{:root:not([data-theme="light"]){--gl:rgba(22,30,52,.5);--gl2:rgba(22,30,52,.32);--glb:rgba(255,255,255,.15);--glx:rgba(20,28,50,.84);--cd:rgba(30,40,66,.56);--sf:rgba(255,255,255,.06);--bd:rgba(160,180,230,.18);
  --gls:0 16px 42px -16px rgba(0,0,0,.7);--hl:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04)}}
 html{background:#dde7fa}
 body{background:transparent;position:relative;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Be Vietnam Pro",system-ui,"Segoe UI",Roboto,sans-serif}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
  background:radial-gradient(60vmax 60vmax at 6% 4%,rgba(59,130,246,.55),transparent 62%),radial-gradient(55vmax 55vmax at 95% 10%,rgba(168,85,247,.36),transparent 62%),radial-gradient(60vmax 60vmax at 88% 96%,rgba(6,182,212,.45),transparent 62%),radial-gradient(50vmax 50vmax at 4% 92%,rgba(244,114,182,.3),transparent 62%)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) html,html{background:#0a1124}body::before{opacity:.55}}
+@media not all{:root:not([data-theme="light"]) html,html{background:#0a1124}body::before{opacity:.55}}
 header,nav,.pn,.k,.col,.box,.lgc{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
 header{margin:10px 12px 0;top:calc(env(safe-area-inset-top,0px) + 8px);border-radius:24px;background:var(--gl);color:var(--tx);border:1px solid var(--glb);box-shadow:var(--gls),var(--hl)}
 header h1 small{color:var(--mu);opacity:1}
@@ -271,7 +271,7 @@ button.g{border-radius:999px!important;border:1px solid var(--glb)!important;-we
 .box{background:var(--glx);border:1px solid var(--glb);border-radius:28px;box-shadow:0 34px 90px -24px rgba(15,30,80,.5),var(--hl)}
 #ts{background:rgba(15,27,54,.78);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:10px 20px;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 14px 34px -12px rgba(0,0,0,.55)}
 .ring b{background:rgba(255,255,255,.92)}
-@media (prefers-color-scheme:dark){.ring b{background:rgba(16,24,44,.92)}}
+@media not all{.ring b{background:rgba(16,24,44,.92)}}
 footer{color:var(--mu)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--gl:rgba(255,255,255,.88);--cd:rgba(255,255,255,.94);--glx:#fff}}
 @media(max-width:700px){
@@ -282,11 +282,22 @@ footer{color:var(--mu)}
  nav button.on{border-top:0;box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 2px rgba(255,255,255,.55),0 8px 18px -8px rgba(37,99,235,.85)}
  main{padding-bottom:104px}
  #ts{bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
+
+/* ===== Chuyển sáng/tối bằng nút (data-theme) ===== */
+:root[data-theme="dark"]{--gl:rgba(22,30,52,.5);--gl2:rgba(22,30,52,.32);--glb:rgba(255,255,255,.15);--glx:rgba(20,28,50,.84);--cd:rgba(30,40,66,.56);--sf:rgba(255,255,255,.06);--bd:rgba(160,180,230,.18);--gls:0 16px 42px -16px rgba(0,0,0,.7);--hl:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04)}
+html[data-theme="dark"]{background:#0a1124}
+:root[data-theme="dark"] body::before{opacity:.55}
+:root[data-theme="dark"] .ring b{background:rgba(16,24,44,.92)}
+#thb{min-width:82px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;color:inherit;cursor:pointer;margin-left:auto}
+#thb:hover{background:var(--glx)}
+@media(max-width:700px){#thb{padding:6px 10px;font-size:12px;min-width:0}}
 </style>
+<script>(function(){var t=null;try{t=localStorage.getItem("hrc-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
 </head>
 <body>
 <header>
   <h1>HRCGroup<small>CRM Tuyển sinh & Cộng tác viên</small></h1>
+  <button type="button" class="hb" id="thb" onclick="toggleTheme()" aria-label="Chuyển giao diện sáng tối"></button>
   <div id="who" style="display:flex;gap:8px;align-items:center;font-size:13px"></div>
 </header>
 <nav id="nav"></nav>
@@ -334,7 +345,7 @@ function auth(n){let e=$("em").value.trim().toLowerCase();const p=$("pw").value;
   DB.auth(n,e,p).catch(x=>{lgErr(({"auth/invalid-credential":"Sai tên đăng nhập hoặc mật khẩu","auth/email-already-in-use":"Email đã có tài khoản, hãy đăng nhập","auth/weak-password":"Mật khẩu quá yếu","auth/too-many-requests":"Thử quá nhiều lần, hãy đợi ít phút","auth/network-request-failed":"Mất kết nối mạng"})[x.code]||"Lỗi: "+x.code);b.classList.remove("ld");b.disabled=false})}
 function R(msg){
   document.body.classList.toggle("lgin",!me);if(!me){$("who").innerHTML="";$("nav").innerHTML="";$("main").innerHTML=loginView(msg);return}
-  $("who").innerHTML=`<span>${esc(me.role=="admin"?"Admin":me.email)}</span><button class="hb" onclick="DB.logout()">Đăng xuất</button>`;
+  $("who").innerHTML=`<span>${esc(me.role=="admin"?"Admin":me.email)}</span><button class="hb" onclick="pwOpen()">Đổi mật khẩu</button> <button class="hb" onclick="DB.logout()">Đăng xuất</button>`;
   const T=me.role=="admin"?[["dash","Tổng quan"],["leads","Hồ sơ"],["ctv","CTV"],["sv","Sinh viên"],["cs","Gọi lại"],["set","Cài đặt"]]:[["leads","Hồ sơ của tôi"],["my","Hoa hồng"]];
   $("nav").innerHTML=T.map(([k,n])=>`<button class="${k==tab?"on":""}" onclick="tab='${k}';R()">${n}</button>`).join("");
   $("main").innerHTML=LOAD?`<div class="pn mu">Đang tải dữ liệu từ Firebase…</div>`:V[tab]();
@@ -438,6 +449,23 @@ function addCtv(){
 function pay(id){const c=S.ctv.find(x=>x.id==id);c.paid=cm(id).t;DB.setCtv(c).then(()=>toast("Đã ghi nhận chi hoa hồng")).catch(fail)}
 function saveFee(){S.fee={apply:+$("fa").value||0,enroll:+$("fe").value||0};DB.setCfg({fee:S.fee}).then(()=>toast("Đã lưu mức hoa hồng")).catch(fail)}
 window.ADMIN_EMAIL="admin@hrcgroup.app";
+function pwOpen(){
+  $("md").innerHTML=`<div class="box"><h3>Đổi mật khẩu</h3>
+  <input id="po" type="password" placeholder="Mật khẩu hiện tại" autocomplete="current-password">
+  <input id="pn" type="password" placeholder="Mật khẩu mới (từ 6 ký tự)" autocomplete="new-password">
+  <input id="pc" type="password" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password">
+  <div class="row"><button class="g" onclick="cl()">Huỷ</button><button onclick="pwSave()">Đổi mật khẩu</button></div></div>`;
+  $("md").className="on";$("po").focus()}
+function pwSave(){
+  const o=$("po").value,n=$("pn").value,c=$("pc").value;
+  if(!o)return toast("Nhập mật khẩu hiện tại");
+  if(n.length<6)return toast("Mật khẩu mới cần từ 6 ký tự");
+  if(n!==c)return toast("Hai lần nhập mật khẩu mới không khớp");
+  if(n===o)return toast("Mật khẩu mới phải khác mật khẩu cũ");
+  DB.changePw(o,n).then(()=>{cl();toast("Đã đổi mật khẩu")}).catch(e=>toast(({"auth/invalid-credential":"Mật khẩu hiện tại không đúng","auth/wrong-password":"Mật khẩu hiện tại không đúng","auth/weak-password":"Mật khẩu mới quá yếu","auth/too-many-requests":"Thử quá nhiều lần, hãy đợi ít phút","auth/requires-recent-login":"Hãy đăng xuất rồi đăng nhập lại, sau đó đổi mật khẩu"})[e.code]||"Lỗi: "+(e.code||e.message)))}
+function syncThb(){const b=$("thb");if(b)b.textContent=document.documentElement.dataset.theme=="dark"?"☀️ Sáng":"🌙 Tối"}
+function toggleTheme(){const t=document.documentElement.dataset.theme=="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("hrc-theme",t)}catch(e){}syncThb()}
+syncThb();
 let XS={d:"sv",s:"all",n:""};
 const dmy=d=>d?d.split("-").reverse().join("/"):"",slug=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const loadXL=()=>window.XLSX?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement("script");e.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";e.onload=ok;e.onerror=()=>no(new Error("xlsx"));document.head.appendChild(e)});
@@ -545,12 +573,13 @@ const U="https://www.gstatic.com/firebasejs/10.14.1/";
 const cfg={apiKey:"AIzaSyD20NuXcT5fbU9gd7wolIslUVmHUW5_r5U",authDomain:"tuyesinh.firebaseapp.com",projectId:"tuyesinh",storageBucket:"tuyesinh.firebasestorage.app",messagingSenderId:"272736903727",appId:"1:272736903727:web:5960338ef6141caf81dcda"};
 if(location.protocol=="file:")App.user(null,"Đăng nhập Firebase không chạy khi mở file trực tiếp. Hãy đưa file lên Firebase Hosting hoặc chạy bằng localhost.");
 else try{
-const [{initializeApp},{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut},{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,getDocs,setDoc,deleteDoc,onSnapshot,query,where}]=await Promise.all([import(U+"firebase-app.js"),import(U+"firebase-auth.js"),import(U+"firebase-firestore.js")]);
+const [{initializeApp},{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,EmailAuthProvider,reauthenticateWithCredential,updatePassword},{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,getDocs,setDoc,deleteDoc,onSnapshot,query,where}]=await Promise.all([import(U+"firebase-app.js"),import(U+"firebase-auth.js"),import(U+"firebase-firestore.js")]);
 const app=initializeApp(cfg),auth=getAuth(app),db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()}),experimentalAutoDetectLongPolling:true}),subs=[];let note="";
 window.DB={auth:(n,e,p)=>(n?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,e,p),logout:()=>signOut(auth),
  setLead:l=>setDoc(doc(db,"leads",l.phone),l),delLead:ph=>deleteDoc(doc(db,"leads",ph)),
  setCtv:c=>setDoc(doc(db,"ctv",String(c.id)),c),delCtv:id=>deleteDoc(doc(db,"ctv",String(id))),setCfg:o=>setDoc(doc(db,"settings","main"),o,{merge:true}),
- setClass:(k,rows)=>setDoc(doc(db,"students",k),{rows})};
+ setClass:(k,rows)=>setDoc(doc(db,"students",k),{rows}),
+ changePw:(o,n)=>{const u=auth.currentUser;return reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,o)).then(()=>updatePassword(u,n))}};
 onAuthStateChanged(auth,async u=>{
   subs.splice(0).forEach(f=>f());
   if(!u){App.user(null,note);note="";return}
